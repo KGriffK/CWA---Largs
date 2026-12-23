@@ -1,0 +1,532 @@
+/* ==========================================================================
+   Cycling Without Age Largs
+   Colours from the CWA Brand Book: black, white, mint green #92D2C6, red #ED1C24.
+   Text is only ever black or white, as the brand book asks.
+
+   Contrast checks (WCAG 2.2):
+   - black on white 21:1, black on mint 12:1, black on pale mint 18:1
+   - white on black 21:1
+   - white on red 4:1. Used only for large bold text (buttons, step numbers),
+     where the AA minimum is 3:1.
+   ========================================================================== */
+
+:root {
+  --black: #000000;
+  --white: #ffffff;
+  --mint: #92d2c6;
+  --mint-pale: #eaf6f3;   /* light tint of brand mint, for soft backgrounds */
+  --red: #ed1c24;
+  --line: #c9c9c9;        /* thin borders only, never text */
+  --radius: 1rem;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 6px 20px rgba(0, 0, 0, 0.07);
+  --wrap: 62rem;
+  --measure: 36rem;       /* comfortable reading width */
+}
+
+/* Brand headline font. Uncomment and fix the file name once the Taca Pro
+   font file is in the fonts folder, then add "Taca Pro" to --heading-font.
+@font-face {
+  font-family: "Taca Pro";
+  src: url("../fonts/TacaPro-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+*/
+
+/* ---------- Base ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 125%;               /* 20px base, scales with browser text size */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;   /* brand book: online body text */
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--black);
+  background: var(--white);
+  text-align: left;              /* brand book: never justified */
+}
+
+h1, h2, h3 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 0.5em;
+  letter-spacing: -0.01em;
+}
+h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3rem); }
+h2 { font-size: clamp(1.55rem, 1.3rem + 1vw, 2rem); }
+h3 { font-size: 1.25rem; }
+
+p, ul, ol { margin: 0 0 1.1em; max-width: var(--measure); }
+li { margin-bottom: 0.4em; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+a {
+  color: var(--black);
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+}
+a:hover { text-decoration-thickness: 0.18em; }
+
+/* Strong keyboard focus everywhere */
+:focus-visible {
+  outline: 4px solid var(--black);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 8px var(--white);
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -6rem;
+  z-index: 10;
+  padding: 0.8rem 1.2rem;
+  background: var(--black);
+  color: var(--white);
+  font-weight: 700;
+  border-radius: 0.5rem;
+}
+.skip-link:focus { top: 1rem; }
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.lead { font-size: 1.2rem; }
+
+/* Heading read by screen readers but not shown on screen */
+.visually-hidden-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.3rem 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  background: var(--white);
+  border-radius: 999px;
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  text-decoration: none;
+}
+.brand:hover { text-decoration: none; }
+
+/* Simple wheel mark. Stand-in until the official logo image is added. */
+.brand-mark {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: 0.4rem solid var(--red);
+  background:
+    radial-gradient(circle, var(--black) 0 18%, transparent 19%),
+    var(--mint);
+}
+.brand img { height: 3.5rem; width: auto; }
+
+.brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+.brand-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.brand-place {
+  align-self: flex-start;
+  margin-top: 0.25rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 0.2rem solid var(--red);
+}
+
+/* Navigation: always visible, no hidden menu */
+.nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  list-style: none;
+}
+.nav li { margin: 0; }
+.nav a {
+  display: block;
+  padding: 0.6rem 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 999px;
+}
+.nav a:hover { background: var(--mint-pale); text-decoration: underline; }
+.nav a[aria-current="page"] { background: var(--black); color: var(--white); }
+
+/* ---------- Buttons ---------- */
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin: 1.6rem 0 0;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.4rem;
+  padding: 0.8rem 1.7rem;
+  font-size: 1.15rem;           /* 23px bold = large text for contrast */
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  color: var(--white);
+  background: var(--red);
+  border: 3px solid var(--red);
+  border-radius: 999px;
+}
+.btn:hover {
+  background: var(--black);
+  border-color: var(--black);
+  color: var(--white);
+  text-decoration: none;
+}
+.btn-secondary {
+  color: var(--black);
+  background: var(--white);
+  border-color: var(--black);
+}
+.btn-secondary:hover { background: var(--black); color: var(--white); }
+
+/* ---------- Hero (home) ---------- */
+
+.hero {
+  background: var(--mint);
+  padding: 3rem 0 3.5rem;
+}
+.hero-grid {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+.hero h1 { max-width: 15ch; }
+
+/* Postcard panel, after the brand book postcard layout */
+.postcard {
+  position: relative;
+  padding: 2rem 2rem 2.2rem;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border-left: 0.6rem solid var(--red);
+}
+.postcard p { margin: 0; }
+.postcard .postcard-slogan {
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+.postcard img {
+  margin: -2rem -2rem 1.5rem;
+  width: calc(100% + 4rem);
+  max-width: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+/* ---------- Page intro (inner pages) ---------- */
+
+.page-intro {
+  background: var(--mint);
+  padding: 2.5rem 0 2.8rem;
+}
+.page-intro .lead { margin-bottom: 0; }
+
+/* ---------- Sections ---------- */
+
+main { display: block; }
+
+.section { padding: 3.5rem 0; }
+.section-tint { background: var(--mint-pale); }
+.section-dark { background: var(--black); color: var(--white); }
+.section-dark a { color: var(--white); }
+.section-dark :focus-visible { outline-color: var(--white); box-shadow: 0 0 0 8px var(--black); }
+
+.section-head { margin-bottom: 2rem; }
+.section-head p { margin-bottom: 0; }
+
+.split {
+  display: grid;
+  gap: 2rem 3rem;
+  align-items: start;
+}
+
+/* ---------- Trust strip ---------- */
+
+.trust {
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+.trust ul {
+  display: grid;
+  gap: 0.8rem 2rem;
+  margin: 0;
+  padding: 1.4rem 0;
+  max-width: none;
+  list-style: none;
+  font-weight: 700;
+}
+.trust li { display: flex; align-items: center; gap: 0.7rem; margin: 0; }
+
+/* ---------- Tick lists ---------- */
+
+.ticks { list-style: none; padding: 0; }
+.ticks li {
+  position: relative;
+  padding-left: 2.4rem;
+  margin-bottom: 0.8rem;
+}
+.ticks li::before,
+.trust li::before {
+  content: "\2713";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--black);
+  background: var(--mint);
+  border-radius: 50%;
+}
+.ticks li::before { position: absolute; left: 0; top: 0.05rem; }
+
+/* ---------- Cards ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.5rem;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem 1.6rem 1.8rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.card > :last-child { margin-bottom: 0; }
+.card p { max-width: none; }
+
+/* Action cards: red top edge, button pinned to the bottom */
+.card-action { border-top: 0.45rem solid var(--red); }
+.card-action .btn-row { margin-top: auto; padding-top: 0.6rem; }
+
+.card-plain { box-shadow: none; }
+
+/* ---------- Numbered steps ---------- */
+
+.steps {
+  list-style: none;
+  counter-reset: step;
+  padding: 0;
+  max-width: 38rem;
+}
+.steps li {
+  counter-increment: step;
+  position: relative;
+  min-height: 2.6rem;
+  padding: 0.35rem 0 0 3.6rem;
+  margin-bottom: 1.4rem;
+}
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  font-size: 1.2rem;            /* large bold, white on red passes */
+  font-weight: 700;
+  color: var(--white);
+  background: var(--red);
+  border-radius: 50%;
+}
+
+/* ---------- Quote ---------- */
+
+.quote {
+  position: relative;
+  max-width: 44rem;
+  margin: 0;
+  padding: 2rem 2rem 1.8rem 2rem;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.quote::before {
+  content: "\201C";
+  display: block;
+  height: 2.6rem;
+  font-family: Georgia, serif;
+  font-size: 5rem;
+  line-height: 1;
+  color: var(--red);
+}
+.quote p { font-size: 1.3rem; max-width: none; }
+.quote footer { font-weight: 700; }
+
+/* ---------- Video ---------- */
+
+.video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background: var(--black);
+  margin-bottom: 1rem;
+}
+.video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ---------- Contact list ---------- */
+
+.contact-big {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: 700;
+  word-break: break-word;
+}
+
+/* ---------- Placeholders ----------
+   Remove each .todo span once the real details are in. */
+.todo {
+  background: var(--mint-pale);
+  outline: 2px dashed var(--black);
+  outline-offset: 1px;
+  padding: 0 0.25em;
+  border-radius: 0.2em;
+}
+.btn .todo,
+.section-dark .todo,
+.site-footer .todo {
+  background: transparent;
+  outline-color: currentColor;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  background: var(--black);
+  color: var(--white);
+  padding: 3rem 0 1.5rem;
+}
+.site-footer a { color: var(--white); }
+.site-footer :focus-visible { outline-color: var(--white); box-shadow: 0 0 0 8px var(--black); }
+.footer-grid {
+  display: grid;
+  gap: 2rem 3rem;
+}
+.footer-grid ul { list-style: none; padding: 0; margin: 0; }
+.footer-title {
+  font-size: 1.1rem;
+  margin-bottom: 0.7rem;
+}
+.footer-brand {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+.footer-slogan {
+  display: inline-block;
+  border-bottom: 0.2rem solid var(--red);
+  margin-bottom: 1rem;
+}
+.footer-bottom {
+  margin-top: 2.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid #555555;
+  font-size: 0.9rem;
+}
+.footer-bottom p { max-width: none; margin: 0; }
+
+/* ---------- Larger screens ---------- */
+
+@media (min-width: 48em) {
+  .trust ul { grid-template-columns: repeat(3, auto); justify-content: space-between; }
+  .split { grid-template-columns: 1.2fr 1fr; }
+  .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; }
+}
+
+@media (min-width: 56em) {
+  .hero { padding: 4.5rem 0 5rem; }
+  .hero-grid { grid-template-columns: 1.25fr 1fr; gap: 3.5rem; }
+}
+
+/* ---------- User preferences ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* Windows high contrast mode: keep buttons and cards visible */
+@media (forced-colors: active) {
+  .btn, .card, .postcard, .quote { border: 2px solid CanvasText; }
+}
+
+@media print {
+  .nav, .skip-link, .btn-row, .video { display: none; }
+  body { font-size: 12pt; }
+  .hero, .page-intro, .section-tint, .section-dark, .site-footer { background: none; color: #000; }
+}
